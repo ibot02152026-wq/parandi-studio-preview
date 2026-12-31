@@ -1,7 +1,7 @@
 // Parandi Studio — launch config.
-// Paste the real checkout URLs here when the payment account is ready.
-// Leave blank while validating: no payment is taken and the demo message shows.
+// Owner chose Stripe Payment Link. Paste the live checkout URL here when ready
+// (see stripe-setup.md). Leave blank while validating: no payment is taken.
 window.PARANDI_CONFIG = {
-  kitPaymentUrl: "",      // e.g. "https://yourname.gumroad.com/l/parandi-kit" or a Stripe Payment Link
-  patternPaymentUrl: ""   // e.g. "https://yourname.gumroad.com/l/parandi-pattern"
+  kitPaymentUrl: "",      // Stripe Payment Link, e.g. "https://buy.stripe.com/..."
+  patternPaymentUrl: ""   // optional later: Gumroad/Lemon Squeezy or separate Stripe link
 };
