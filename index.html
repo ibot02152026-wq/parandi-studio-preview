@@ -3,437 +3,297 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Parandi Kit — A beginner crochet braid tassel you can wear</title>
-  <meta name="description" content="A beginner-friendly crochet kit for making a parandi — the traditional Punjabi braid tassel, reimagined as a 2–3 hour screen-free project.">
-  <style>
-    :root {
-      --cream: #FBF7F0;
-      --paper: #FFFDF8;
-      --ink: #1F2D29;
-      --muted: #5C6863;
-      --terra: #B14E2C;
-      --terra-dark: #8B3A1F;
-      --teal: #1F463F;
-      --teal-soft: #E8F0ED;
-      --mustard: #D8A13C;
-      --mustard-soft: #FBEDC9;
-      --line: #E4D8C7;
-      --line-strong: #CDBCA5;
-      --shadow: 0 16px 40px rgba(31, 45, 41, 0.08);
-      --radius: 18px;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --sans: "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.6;
-      letter-spacing: 0.005em;
-      -webkit-font-smoothing: antialiased;
-      font-variant-numeric: tabular-nums;
-    }
-    h1, h2, h3 { font-family: var(--serif); line-height: 1.12; margin: 0 0 12px; font-weight: 700; }
-    h1 { font-size: clamp(38px, 5.6vw, 64px); letter-spacing: -0.02em; }
-    h2 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.012em; }
-    h3 { font-size: 21px; letter-spacing: -0.005em; }
-    p { margin: 0 0 14px; }
-    a { color: var(--terra-dark); text-underline-offset: 3px; }
-    img, svg { max-width: 100%; }
-    .wrap { width: min(1080px, calc(100% - 36px)); margin: 0 auto; }
-    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--teal); color: #fff; padding: 10px 16px; z-index: 100; border-radius: 0 0 8px 0; }
-    .skip-link:focus { left: 0; }
-    .demo-bar { background: var(--teal); color: #fff; text-align: center; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 12px; }
-    header.site { border-bottom: 1px solid var(--line); background: rgba(251, 247, 240, 0.94); position: sticky; top: 0; z-index: 30; backdrop-filter: blur(8px); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; flex-wrap: wrap; }
-    .brand { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--teal); text-decoration: none; line-height: 1.1; }
-    .brand span { display: block; font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; font-size: 14px; }
-    .nav-links a { color: var(--ink); text-decoration: none; padding: 10px 10px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; transition: background .15s var(--ease), color .15s var(--ease); }
-    .nav-links a:hover { background: var(--teal-soft); color: var(--teal); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 48px; padding: 12px 22px; border-radius: 999px;
-      border: 2px solid transparent; font: inherit; font-weight: 700; font-size: 15px;
-      letter-spacing: 0.01em; text-decoration: none; cursor: pointer;
-      transition: background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
-    }
-    .btn-primary { background: var(--terra); color: #fff; }
-    .btn-primary:hover { background: var(--terra-dark); }
-    .btn-outline { background: transparent; color: var(--teal); border-color: var(--teal); }
-    .btn-outline:hover { background: var(--teal-soft); }
-    .btn-small { min-height: 44px; padding: 8px 16px; font-size: 14px; }
-    .btn:active { transform: translateY(1px); }
-    .btn:disabled { opacity: .65; cursor: progress; }
-    :focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
-    section { padding: 64px 0; }
-    section + section { border-top: 1px solid var(--line); }
-    .eyebrow { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra-dark); margin-bottom: 12px; }
-    .lead { font-size: 19px; color: var(--muted); max-width: 32em; }
-    .meta { font-size: 13px; color: var(--muted); }
-    .fine { font-size: 13px; color: var(--muted); }
-
-    /* Hero */
-    .hero { padding: 52px 0 56px; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 24px 0 16px; }
-    .hero-link { color: var(--teal); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .trust-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; color: var(--muted); }
-    .trust-chip svg { width: 14px; height: 14px; flex: 0 0 14px; color: var(--teal); }
-    .hero-art { background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 22px; box-shadow: var(--shadow); }
-    .art-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .art-badge { display: inline-block; background: var(--mustard-soft); color: #6A4A0B; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-    .art-note { font-size: 11px; color: var(--muted); }
-    .price-row { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
-    .price-row strong { font-size: 34px; color: var(--terra-dark); font-family: var(--serif); letter-spacing: -0.01em; }
-    .price-row span { color: var(--muted); font-size: 14px; }
-
-    /* Cards and grids */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
-    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-    .card p { color: var(--muted); font-size: 15px; margin: 0; }
-    .card .n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 14px; font-weight: 800; margin-bottom: 10px; }
-    .box-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .box-list li { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; font-size: 15.5px; }
-    .box-list strong { color: var(--teal); }
-    .note-box { background: var(--mustard-soft); border-radius: var(--radius); padding: 20px; font-size: 15px; color: #5A4211; }
-    .note-box h3 { margin-bottom: 6px; }
-    .ref-photo { margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
-    .ref-photo img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: center 28%; }
-    .ref-photo figcaption { padding: 10px 12px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
-    .ref-photo figcaption a { color: var(--muted); }
-
-    /* Offer */
-    .offer { background: var(--teal); color: #fff; border-radius: 26px; padding: 36px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; }
-    .offer h2 { color: #fff; }
-    .offer p { color: rgba(255,255,255,0.86); }
-    .offer .eyebrow { color: var(--mustard); }
-    .offer .price-row strong { color: var(--mustard); }
-    .offer .price-row span { color: rgba(255,255,255,0.78); }
-    .offer-card { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 22px; }
-    .offer-card h3 { color: var(--teal); }
-    .offer-card ul { padding-left: 20px; margin: 0 0 14px; font-size: 15px; }
-    .offer-card li { margin-bottom: 6px; }
-    .offer .btn-primary { background: var(--mustard); color: #2A220F; width: 100%; }
-    .offer .btn-primary:hover { background: #EDB95B; }
-    .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
-    .trust-item { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .trust-item strong { display: block; font-size: 14px; color: var(--teal); margin-bottom: 2px; }
-    .trust-item span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; }
-
-    details { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
-    summary { cursor: pointer; font-weight: 700; font-size: 16px; min-height: 28px; }
-    details p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
-
-    /* Form */
-    .form-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 24px; max-width: 620px; }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 14px; }
-    input[type="text"], input[type="email"], select, textarea {
-      width: 100%; padding: 12px 14px; border: 2px solid var(--line-strong); border-radius: 12px;
-      font: inherit; font-size: 16px; background: #fff; min-height: 48px; color: var(--ink);
-    }
-    input::placeholder { color: #7D8883; }
-    input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px rgba(31, 70, 63, 0.14); }
-    .form-note { margin-top: 12px; background: var(--mustard-soft); color: #5A4211; border-radius: 12px; padding: 12px 14px; font-size: 14px; display: none; }
-    .form-note.show { display: block; }
-    .toast {
-      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
-      max-width: min(92vw, 460px); background: var(--ink); color: #fff;
-      border-radius: 14px; padding: 13px 16px; font-size: 14px; line-height: 1.45;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.22); opacity: 0; pointer-events: none;
-      transition: opacity .2s var(--ease), transform .25s var(--ease); z-index: 80;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    @media (min-width: 721px) { .toast { left: auto; right: 24px; bottom: 24px; transform: translateY(16px); max-width: 380px; } .toast.show { transform: translateY(0); } }
-
-    /* Sticky mobile CTA */
-    .sticky-cta { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,253,248,0.96); border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; gap: 12px; backdrop-filter: blur(8px); }
-    .sticky-cta .price { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--terra-dark); }
-    .sticky-cta .price small { display: block; font-family: var(--sans); font-weight: 500; font-size: 11px; color: var(--muted); }
-    .sticky-cta .btn { flex: 0 0 auto; }
-
-    footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--muted); margin-right: 14px; }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .box-list { grid-template-columns: 1fr; }
-      .offer { grid-template-columns: 1fr; padding: 26px; }
-      .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 720px) {
-      body { padding-bottom: 74px; }
-      .nav { padding: 8px 0; }
-      .nav-links a:not(.btn) { display: none; }
-      .nav-links { gap: 4px; }
-      .hero { padding: 32px 0 38px; }
-      section { padding: 44px 0; }
-      .hero-actions { gap: 8px; }
-      .hero-actions .btn { width: 100%; }
-      .hero-link { width: 100%; justify-content: center; }
-      .trust-grid { grid-template-columns: 1fr 1fr; }
-      .sticky-cta { display: flex; }
-      /* Hide sticky CTA when the form is on screen is impossible in CSS; keep it simple. */
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+  <title>Parandi Studio — Kit 01: A braid tassel, made by you</title>
+  <meta name="description" content="A beginner crochet kit for the Punjabi parandi. Three stitches, two to three hours, everything in the box. First 50 kits at US$29.">
+  <meta name="theme-color" content="#0E1412">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ibot02152026-wq.github.io/parandi-studio-preview/">
+  <meta property="og:title" content="Parandi Studio — Kit 01: A braid tassel, made by you">
+  <meta property="og:description" content="A beginner crochet kit for the Punjabi parandi. Three stitches, two to three hours, everything in the box.">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="demo-bar">Validation prototype · no real orders or payments · pre-order form is a demo</div>
-  <header class="site">
-    <div class="wrap nav">
-      <a class="brand" href="#top">Parandi Studio<span>Beginner crochet · Braid tassel</span></a>
-      <nav class="nav-links" aria-label="Page navigation">
-        <a href="#what">What is it</a>
+  <div class="demo-bar demo-bar--amber">Pre-order prototype · Stripe checkout pending · no payment taken</div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Parandi Studio home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3 C10 10 22 14 16 21 C12 25 10 27 9 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M16 3 C22 10 10 14 16 21 C20 25 22 27 23 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M16 3 V30" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+        </svg>
+        <span class="brand-name">Parandi Studio<span class="brand-sub">Kit 01 · Beginner crochet</span></span>
+      </a>
+      <nav class="nav-menu" aria-label="Primary">
+        <a href="index.html" aria-current="page">Kit</a>
         <a href="#inside">Inside</a>
-        <a href="pattern.html">Pattern PDF</a>
+        <a href="pattern.html">Pattern</a>
         <a href="about.html">About</a>
-        <a href="policies.html">Policies</a>
-        <a class="btn btn-primary btn-small" href="#preorder">Pre-order · $29</a>
+        <a href="#faq">FAQ</a>
       </nav>
+      <div class="nav-actions">
+        <span class="nav-tag">Pre-order open</span>
+        <a class="btn btn--primary btn--small" href="#preorder">Pre-order · $29</a>
+        <details class="mobile-menu">
+          <summary>Menu</summary>
+          <nav class="mobile-menu-panel" aria-label="Mobile">
+            <a href="index.html" aria-current="page">Kit</a>
+            <a href="#inside">Inside</a>
+            <a href="pattern.html">Pattern</a>
+            <a href="about.html">About</a>
+            <a href="#faq">FAQ</a>
+            <a href="#preorder">Pre-order · $29</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">A 2–3 hour screen-free craft</span>
-          <h1>Make a parandi.<br>Wear it in your braid.</h1>
-          <p class="lead">A beginner crochet kit for the traditional Punjabi braid tassel: yarn, hook, beads and a printed pattern. No sweater-sized commitment.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker label">Kit 01 · Beginner crochet</div>
+          <h1>A braid<br>tassel,<br><em>made by you.</em></h1>
+          <p class="hero-lead">A beginner crochet kit for the Punjabi parandi. Three stitches, two to three hours, everything in the box.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#preorder">Pre-order the kit · $29</a>
-            <a class="hero-link" href="#what">What is a parandi?</a>
+            <a class="btn btn--primary" id="hero-cta" href="#preorder">Pre-order Kit 01 · $29</a>
+            <a class="link-arrow" href="#object">What is a parandi? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <p class="meta" style="margin:0;">Launch price $29 (regular $34) · 3 stitches only · Ships from Hong Kong · Dispatch 3–4 weeks after the pre-order window</p>
-          <div class="trust-row">
-            <span class="trust-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full refund if we don't reach 30 pre-orders</span>
-            <span class="trust-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Printed pattern + 3-minute video</span>
-          </div>
-        </div>
-
-        <aside class="hero-art" aria-label="Kit illustration">
-          <div class="art-head">
-            <span class="art-badge">Kit preview · illustration</span>
-            <span class="art-note">Real photos before dispatch</span>
-          </div>
-          <svg viewBox="0 0 420 380" role="img" aria-label="Illustration of a crocheted parandi braid tassel with beads">
-            <rect x="0" y="0" width="420" height="380" rx="24" fill="#FBF7F0"/>
-            <circle cx="322" cy="78" r="42" fill="#FBEDC9"/>
-            <circle cx="92" cy="312" r="30" fill="#E8F0ED"/>
-            <path d="M205 22 C 176 88, 236 138, 196 204 C 170 246, 150 284, 140 342" fill="none" stroke="#1F463F" stroke-width="16" stroke-linecap="round"/>
-            <path d="M212 22 C 186 88, 246 138, 206 204 C 180 246, 162 284, 154 342" fill="none" stroke="#7A9C8F" stroke-width="12" stroke-linecap="round"/>
-            <path d="M218 24 C 198 90, 254 138, 214 206 C 190 248, 174 286, 168 342" fill="none" stroke="#B14E2C" stroke-width="11" stroke-linecap="round"/>
-            <path d="M226 26 C 212 90, 264 140, 224 208 C 202 250, 188 286, 184 342" fill="none" stroke="#D8A13C" stroke-width="9" stroke-linecap="round"/>
-            <g fill="#B14E2C">
-              <circle cx="142" cy="346" r="9"/><circle cx="160" cy="352" r="8"/><circle cx="178" cy="346" r="8"/><circle cx="196" cy="352" r="9"/>
-            </g>
-            <g fill="#D8A13C">
-              <circle cx="150" cy="360" r="5"/><circle cx="170" cy="364" r="5"/><circle cx="188" cy="360" r="5"/>
-            </g>
-            <g transform="translate(248 248) rotate(-12)">
-              <rect x="0" y="0" width="76" height="14" rx="7" fill="#8B3A1F"/>
-              <rect x="8" y="16" width="60" height="14" rx="7" fill="#B14E2C"/>
-              <rect x="16" y="32" width="44" height="14" rx="7" fill="#D8A13C"/>
-            </g>
-            <path d="M298 142 q 22 22 44 0" fill="none" stroke="#1F463F" stroke-width="5" stroke-linecap="round"/>
-          </svg>
-          <div class="price-row">
-            <strong>$29</strong>
-            <span>pre-order · regular $34</span>
-          </div>
-          <p class="meta" style="margin:6px 0 0;">Kit illustration only; physical yarn colours and beads may vary.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section id="what">
-      <div class="wrap grid-2">
-        <div>
-          <span class="eyebrow">What is a parandi?</span>
-          <h2>A traditional Punjabi braid tassel, reimagined as a crochet project.</h2>
-          <p>A <strong>parandi</strong> is a decorative tassel woven into the end of a braid, worn in Punjab and across South Asia. Traditionally made with ribbons, beads and fabric, it turns a simple braid into something celebratory.</p>
-          <p>This kit is a contemporary crochet take: a beginner pattern using just chain, slip stitch and single crochet, finished with beads and a hair tie. We credit the Punjabi origin of the parandi and are seeking South Asian craft collaborators to help us represent it with care.</p>
-          <p class="meta">This kit is a craft project, not a religious or ceremonial item.</p>
-        </div>
-        <div>
-          <figure class="ref-photo">
-            <img src="reference-images/paranda-traditional-7348.jpg" alt="Person wearing a traditional Punjabi paranda with tassels" width="960" height="1444" loading="lazy">
-            <figcaption>Traditional paranda worn in Punjab. Photo: Biswarup Ganguly, CC BY 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Punjabi_Traditional_Fashion_-_Cultural_Night_-_Wiki_Conference_India_-_CGC_-_Mohali_2016-08-05_7348.JPG" rel="noopener">Wikimedia Commons</a>. Cultural reference, not our kit.</figcaption>
-          </figure>
-          <div class="note-box">
-            <h3>Why a kit, not just a pattern?</h3>
-            <p style="margin:0;">Sourcing the right cotton yarn, beads and findings takes time, and beginner crocheters often buy too much or the wrong weight. A kit is the complete “open the box and start tonight” version, with a printed pattern and a step-by-step video.</p>
+          <div class="hero-points">
+            <span>First 50 kits</span>
+            <span>Full refund if we don't reach 30</span>
+            <span>Tracked from Hong Kong</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="inside">
-      <div class="wrap">
-        <span class="eyebrow">What's inside</span>
-        <h2>Everything you need for one finished parandi.</h2>
-        <ul class="box-list">
-          <li><strong>3 cotton yarn skeins</strong> (terracotta, mustard, deep teal, 50 g each)</li>
-          <li><strong>1 crochet hook</strong> (4.0 mm, easy-grip handle)</li>
-          <li><strong>Yarn needle</strong> + stitch marker</li>
-          <li><strong>Beads and tassel charms</strong> (5–7 pieces in a mix of colours)</li>
-          <li><strong>Hair tie / braid clip</strong> for attaching the finished piece</li>
-          <li><strong>Printed beginner pattern</strong> (A5 booklet, photo steps)</li>
-          <li><strong>QR link to video tutorial</strong> (short, no account needed)</li>
-          <li><strong>Giftable box</strong> with a note on the Punjabi origin of parandi</li>
-        </ul>
-        <div class="grid-3">
-          <div class="card"><span class="n">1</span><h3>2–3 hours</h3><p>One evening project. Pause and restart without losing your place.</p></div>
-          <div class="card"><span class="n">2</span><h3>3 stitches</h3><p>Chain, slip stitch and single crochet. No shaping or sewing machine.</p></div>
-          <div class="card"><span class="n">3</span><h3>One finished piece</h3><p>Make one parandi, attach it to a braid and wear it out.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="how">
-      <div class="wrap">
-        <span class="eyebrow">How it works</span>
-        <h2>Open the box. Watch a 3-minute start. Finish tonight.</h2>
-        <div class="grid-3">
-          <div class="card"><span class="n">1</span><h3>Practise the first 20 cm</h3><p>Follow the printed steps for chain and single crochet. The first few rows are the only tricky part.</p></div>
-          <div class="card"><span class="n">2</span><h3>Crochet the tassel</h3><p>Build the braid-tie strand and the tassel lengths; add beads at the ends.</p></div>
-          <div class="card"><span class="n">3</span><h3>Clip in and wear</h3><p>Attach it to a braid with the included hair tie or clip. Share a photo with #parandikit.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="offer">
-      <div class="wrap">
-        <div class="offer">
-          <div>
-            <span class="eyebrow">Pre-order window</span>
-            <h2>First 50 kits: $29.</h2>
-            <p>Regular price $34. We are opening a small pre-order batch to validate demand before ordering materials. If we do not reach 30 pre-orders, every pre-order is refunded in full.</p>
-            <div class="price-row">
-              <strong>$29</strong>
-              <span>pre-order · dispatch 3–4 weeks after window closes</span>
+        <div class="hero-media">
+          <picture>
+            <source type="image/webp" srcset="assets/img/paranda-hero-640.webp 640w, assets/img/paranda-hero-960.webp 960w" sizes="(max-width: 1080px) 100vw, 46vw">
+            <img src="assets/img/paranda-hero-960.jpg" srcset="assets/img/paranda-hero-640.jpg 640w, assets/img/paranda-hero-960.jpg 960w" sizes="(max-width: 1080px) 100vw, 46vw" width="960" height="1444" alt="Dancer wearing a traditional Punjabi paranda with a gold tassel at the end of her braid" fetchpriority="high">
+          </picture>
+          <div class="hero-credit">
+            <div>
+              <strong>Traditional paranda, Punjab</strong>
+              Cultural reference, not our kit. Photo: <a href="https://commons.wikimedia.org/wiki/File:Punjabi_Traditional_Fashion_-_Cultural_Night_-_Wiki_Conference_India_-_CGC_-_Mohali_2016-08-05_7348.JPG" rel="noopener">Biswarup Ganguly</a>, CC BY 3.0, via Wikimedia Commons.
             </div>
-            <p style="font-size:14px; margin-top:8px;">Shipping calculated at checkout: US/UK/CA/AU tracked from Hong Kong, estimated US$12–17 at 250–450 g (public SF E-Parcel rates; exact quote before launch). Import duties/VAT may apply in some countries.</p>
           </div>
-          <div class="offer-card">
-            <h3>What pre-ordering does</h3>
-            <ul>
-              <li>Reserves one of the first 50 kits at $29</li>
-              <li>Helps us choose the yarn colours and bead mix</li>
-              <li>If we do not reach 30 pre-orders, you get a full refund</li>
-              <li>You receive the pattern PDF immediately after the window closes</li>
-            </ul>
-            <a class="btn btn-primary" href="#preorder">Pre-order your kit</a>
-            <p class="meta" style="margin:10px 0 0; text-align:center;">Demo page: no payment is taken here.</p>
-          </div>
-        </div>
-        <div class="trust-grid" aria-label="Pre-order promises">
-          <div class="trust-item"><strong>Refund promise</strong><span>Fewer than 30 pre-orders means a full refund, no questions.</span></div>
-          <div class="trust-item"><strong>Tracked from Hong Kong</strong><span>US, UK, Canada and Australia; exact rate confirmed before launch.</span></div>
-          <div class="trust-item"><strong>Real kit photos before dispatch</strong><span>No AI-generated product photos. What you see is what ships.</span></div>
-          <div class="trust-item"><strong>Cultural credit</strong><span>Punjabi origin credited on page, box and pattern; advisor review before launch.</span></div>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <div class="wrap">
-        <span class="eyebrow">Questions</span>
-        <h2>Before you pre-order</h2>
-        <details>
-          <summary>I have never crocheted before. Is this really beginner-friendly?</summary>
-          <p>Yes, if you can watch a short video and follow photos. The pattern uses three stitches only. Expect your first 20 cm to look uneven; the tassel hides a lot. If you get stuck, email us a photo and we will help.</p>
-        </details>
-        <details>
-          <summary>Is this the same parandi I see in Punjabi culture?</summary>
-          <p>It is a crochet interpretation of a traditional Punjabi braid tassel. We credit the Punjabi origin and are working to involve South Asian craft advisors; if you have feedback on how we represent it, email us.</p>
-        </details>
-        <details>
-          <summary>When does it ship?</summary>
-          <p>We will close the pre-order window when the first 50 kits are claimed or after 14 days, then dispatch 3–4 weeks later. If there is a delay, we will email you a new date.</p>
-        </details>
-        <details>
-          <summary>Is there a digital-only option?</summary>
-          <p>Yes: the printable pattern PDF alone is $6. All pre-order customers receive it free.</p>
-        </details>
-        <details>
-          <summary>What is the refund policy?</summary>
-          <p>If we do not reach 30 pre-orders, all pre-orders are refunded in full. Cancel any time before dispatch for a full refund.</p>
-        </details>
+    <section class="spec-strip" aria-label="Kit 01 at a glance">
+      <div class="container spec-grid">
+        <div class="spec"><strong>01</strong><span>Kit · one finished parandi</span></div>
+        <div class="spec"><strong>03</strong><span>Stitches · chain, slip, single crochet</span></div>
+        <div class="spec"><strong>2–3</strong><span>Hours · beginner-friendly</span></div>
+        <div class="spec"><strong>50</strong><span>Kits · first pre-order run</span></div>
       </div>
     </section>
 
-    <section id="preorder">
-      <div class="wrap">
-        <span class="eyebrow">Pre-order</span>
-        <h2>Reserve a kit at $29</h2>
-        <p>Demo form: nothing is sent or stored. In the live version this will connect to a secure Stripe checkout with refund terms.</p>
-        <form class="form-card" id="preorder-form" novalidate>
+    <section class="section" id="object">
+      <div class="container">
+        <div class="section-head">
+          <span class="label label--muted">01 — The object</span>
+          <h2>A braid tassel with roots.</h2>
+        </div>
+        <div class="object-grid">
+          <p class="object-quote">A tassel at the end of a braid: <em>colour, beads, movement.</em></p>
+          <div class="object-body">
+            <p>Parandi is a traditional Punjabi hair ornament: a tassel braided into the end of the hair, worn for weddings, festivals and everyday colour.</p>
+            <p>Kit 01 turns it into a contemporary crochet project. Punjabi origin is credited on the page, box and pattern. Paid South Asian craft advisors review the wording, colours and pattern before launch.</p>
+            <div class="swatches" aria-label="Kit colourways">
+              <span class="swatch swatch--terra"><i></i>Terracotta</span>
+              <span class="swatch swatch--marigold"><i></i>Marigold</span>
+              <span class="swatch swatch--teal"><i></i>Deep teal</span>
+            </div>
+            <p class="object-note">Craft project · not religious or ceremonial · not a costume</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="inside">
+      <div class="container">
+        <div class="section-head">
+          <span class="label label--muted">02 — Inside Kit 01</span>
+          <h2>Everything. Nothing spare.</h2>
+        </div>
+        <ol class="manifest">
+          <li><span class="num">01</span><strong>3 cotton yarns</strong><span class="detail">Terracotta, marigold and deep teal · 50 g each</span></li>
+          <li><span class="num">02</span><strong>4.0 mm hook</strong><span class="detail">Easy-grip handle · beginner-friendly</span></li>
+          <li><span class="num">03</span><strong>Needle + marker</strong><span class="detail">For finishing and counting chains</span></li>
+          <li><span class="num">04</span><strong>5–7 beads + charms</strong><span class="detail">Mixed colours for the tassel ends</span></li>
+          <li><span class="num">05</span><strong>Hair tie / braid clip</strong><span class="detail">Attach the finished parandi</span></li>
+          <li><span class="num">06</span><strong>Printed pattern</strong><span class="detail">A5 booklet · photo steps</span></li>
+          <li><span class="num">07</span><strong>3-minute start video</strong><span class="detail">QR link · no account needed</span></li>
+          <li><span class="num">08</span><strong>Giftable box</strong><span class="detail">With a note on Punjabi origin</span></li>
+        </ol>
+        <div class="manifest-foot">
+          <span>Printed pattern + video included</span>
+          <span>Pattern PDF only · US$6</span>
+          <span>Adult/teen craft use · small parts</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="label label--muted">03 — The making</span>
+          <h2>Three stitches. One evening.</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Learn the start</h3>
+            <p>Chain, slip stitch, single crochet. The printed pattern and video cover your first 20 cm.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Build the braid</h3>
+            <p>Crochet three cords and six tassel strands. Add beads at the ends.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Wear it out</h3>
+            <p>Clip it into a braid with the included hair tie or braid clip.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preorder" id="preorder">
+      <div class="container preorder-grid">
+        <div>
+          <span class="label">04 — Pre-order</span>
+          <h2>Kit 01. First 50.</h2>
+          <div class="preorder-price">
+            <strong>$29</strong>
+            <span>Launch price<br>Regular $34</span>
+          </div>
+          <p class="preorder-copy">A small first batch to validate demand before ordering materials. If we do not reach 30 pre-orders, every pre-order is refunded in full.</p>
+          <ul class="preorder-points">
+            <li><span><strong>First 50 kits</strong> at US$29. Window closes at 50 kits or after 14 days.</span></li>
+            <li><span><strong>Full refund</strong> if fewer than 30 pre-orders. Cancel any time before dispatch.</span></li>
+            <li><span><strong>Dispatch 3–4 weeks</strong> after the window closes. Tracked from Hong Kong to US, UK, Canada and Australia.</span></li>
+            <li><span><strong>Shipping est. US$12–17</strong> at 250–450 g, confirmed before launch. Import duties/VAT may apply.</span></li>
+            <li><span><strong>Pattern PDF included</strong> free. PDF only: US$6 after testing.</span></li>
+          </ul>
+        </div>
+
+        <form class="form-card" id="preorder-form">
+          <div class="form-head">
+            <h3>Reserve a kit</h3>
+            <span>Demo · no payment</span>
+          </div>
           <div class="field">
             <label for="name">Name</label>
-            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name">
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
           </div>
           <div class="field">
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
           </div>
-          <div class="field">
-            <label for="country">Ship to</label>
-            <select id="country" name="country">
-              <option value="">Choose a country</option>
-              <option>United States</option>
-              <option>United Kingdom</option>
-              <option>Canada</option>
-              <option>Australia</option>
-              <option>Other (we will check shipping)</option>
-            </select>
+          <div class="field-row">
+            <div class="field">
+              <label for="country">Ship to</label>
+              <select id="country" name="country" required>
+                <option value="">Choose a country</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Canada</option>
+                <option>Australia</option>
+                <option>Other (we will check shipping)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="colour">Colour mix</label>
+              <select id="colour" name="colour">
+                <option value="">No preference</option>
+                <option>Autumn (terracotta, marigold, cream)</option>
+                <option>Jewel (peacock, plum, gold)</option>
+                <option>Soft pastel</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="colour">Preferred colour mix</label>
-            <select id="colour" name="colour">
-              <option value="">No preference</option>
-              <option>Autumn (terracotta, mustard, cream)</option>
-              <option>Jewel (teal, plum, gold)</option>
-              <option>Soft pastel</option>
-            </select>
-          </div>
-          <button class="btn btn-primary" id="preorder-submit" type="submit">Pre-order the kit · $29</button>
+          <button class="btn btn--primary form-submit" id="preorder-submit" type="submit">Pre-order Kit 01 · $29</button>
           <div class="form-note" id="form-note" role="status" aria-live="polite"></div>
-          <p class="meta" style="margin:12px 0 0;">We only collect your contact details and colour preference for this pre-order.</p>
+          <p class="form-legal">Demo form: nothing is sent or stored until Stripe is live. We only collect name, email, country and colour preference.</p>
+          <div class="form-trust">
+            <div><strong>Refund promise</strong><span>Under 30 pre-orders = full refund.</span></div>
+            <div><strong>Real photos before dispatch</strong><span>No AI-generated product photos.</span></div>
+            <div><strong>Cultural credit</strong><span>Punjabi origin; advisor review before launch.</span></div>
+            <div><strong>Secure checkout</strong><span>Stripe Payment Link when live.</span></div>
+          </div>
         </form>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="label label--muted">05 — FAQ</span>
+          <h2>Before you pre-order.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>I have never crocheted. Is this beginner-friendly?</summary>
+            <p>Yes. The pattern uses three stitches only, with photo steps and a 3-minute start video. Your first 20 cm may look uneven; the tassel hides a lot. Email a photo if you get stuck.</p>
+          </details>
+          <details>
+            <summary>Is this the same parandi I see in Punjabi culture?</summary>
+            <p>It is a contemporary crochet interpretation of a traditional Punjabi braid tassel. We credit the Punjabi origin and involve South Asian craft advisors. Feedback is welcome.</p>
+          </details>
+          <details>
+            <summary>When does it ship?</summary>
+            <p>The window closes at 50 kits or after 14 days. Kits dispatch 3–4 weeks later. If there is a delay, we email a new date; you can cancel for a full refund.</p>
+          </details>
+          <details>
+            <summary>Is there a digital-only option?</summary>
+            <p>Yes: the printable pattern PDF is US$6, and it is included free with every kit pre-order. It launches after beginner testing.</p>
+          </details>
+          <details>
+            <summary>What is the refund policy?</summary>
+            <p>If we do not reach 30 pre-orders, every pre-order is refunded in full. Cancel any time before dispatch for a full refund. See <a href="policies.html">Policies</a>.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p><a href="index.html">Kit</a><a href="pattern.html">Pattern PDF</a><a href="about.html">About</a><a href="policies.html">Policies</a></p>
-      <p><strong>Parandi Studio</strong> · pre-order validation prototype, 30 Dec 2026. No real payments or shipping on this page.</p>
-      <p>Parandi is a traditional Punjabi hair adornment. This kit is a contemporary crochet project and is not affiliated with any existing brand. Prices and dates are proposals for validation.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Parandi Studio</div>
+          <p class="small small--dim" style="margin:0;">A beginner crochet kit for the Punjabi parandi. Kit 01 · 2026.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="pattern.html">Pattern PDF</a>
+          <a href="about.html">About &amp; credit</a>
+          <a href="policies.html">Policies</a>
+          <a href="#preorder">Pre-order</a>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p>Pre-order validation prototype, 30 Dec 2026. No real payments or shipping on this site. Prices, dates and shipping estimates are validation proposals.</p>
+        <p>Parandi is a traditional Punjabi hair adornment. This kit is a contemporary crochet project and is not affiliated with any existing brand. Hero photo: traditional paranda, Punjab · Biswarup Ganguly, CC BY 3.0, via Wikimedia Commons. Cultural reference, not our kit.</p>
+      </div>
     </div>
   </footer>
 
   <div class="sticky-cta" aria-label="Pre-order bar">
-    <div class="price">$29 <small>Pre-order · regular $34</small></div>
-    <a class="btn btn-primary btn-small" href="#preorder">Pre-order</a>
+    <div class="price">$29<small>Kit 01 · regular $34</small></div>
+    <a class="btn btn--primary btn--small" href="#preorder">Pre-order</a>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/site.js" defer></script>
   <script src="assets/config.js"></script>
   <script>
     (function () {
