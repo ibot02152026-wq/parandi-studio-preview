@@ -105,6 +105,10 @@
     .box-list strong { color: var(--teal); }
     .note-box { background: var(--mustard-soft); border-radius: var(--radius); padding: 20px; font-size: 15px; color: #5A4211; }
     .note-box h3 { margin-bottom: 6px; }
+    .ref-photo { margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+    .ref-photo img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: center 28%; }
+    .ref-photo figcaption { padding: 10px 12px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+    .ref-photo figcaption a { color: var(--muted); }
 
     /* Offer */
     .offer { background: var(--teal); color: #fff; border-radius: 26px; padding: 36px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; }
@@ -265,9 +269,15 @@
           <p>This kit is a contemporary crochet take: a beginner pattern using just chain, slip stitch and single crochet, finished with beads and a hair tie. We credit the Punjabi origin of the parandi and are seeking South Asian craft collaborators to help us represent it with care.</p>
           <p class="meta">This kit is a craft project, not a religious or ceremonial item.</p>
         </div>
-        <div class="note-box">
-          <h3>Why a kit, not just a pattern?</h3>
-          <p style="margin:0;">Sourcing the right cotton yarn, beads and findings takes time, and beginner crocheters often buy too much or the wrong weight. A kit is the complete “open the box and start tonight” version, with a printed pattern and a step-by-step video.</p>
+        <div>
+          <figure class="ref-photo">
+            <img src="reference-images/paranda-traditional-7348.jpg" alt="Person wearing a traditional Punjabi paranda with tassels" width="960" height="1444" loading="lazy">
+            <figcaption>Traditional paranda worn in Punjab. Photo: Biswarup Ganguly, CC BY 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Punjabi_Traditional_Fashion_-_Cultural_Night_-_Wiki_Conference_India_-_CGC_-_Mohali_2016-08-05_7348.JPG" rel="noopener">Wikimedia Commons</a>. Cultural reference, not our kit.</figcaption>
+          </figure>
+          <div class="note-box">
+            <h3>Why a kit, not just a pattern?</h3>
+            <p style="margin:0;">Sourcing the right cotton yarn, beads and findings takes time, and beginner crocheters often buy too much or the wrong weight. A kit is the complete “open the box and start tonight” version, with a printed pattern and a step-by-step video.</p>
+          </div>
         </div>
       </div>
     </section>
