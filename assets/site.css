@@ -60,6 +60,9 @@ h1, h2, h3, .display {
   letter-spacing: -0.035em;
   margin: 0;
 }
+h2 { text-wrap: balance; }
+.page-hero h1, .object-quote, .step h3 { text-wrap: balance; }
+.nowrap { white-space: nowrap; }
 h1 { font-size: clamp(48px, 8.6vw, 132px); line-height: 0.9; letter-spacing: -0.045em; }
 h2 { font-size: clamp(36px, 5.2vw, 82px); line-height: 0.94; }
 h3 { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.02; letter-spacing: -0.025em; }
@@ -407,7 +410,7 @@ input:focus, select:focus { outline: none; border-color: var(--ink); box-shadow:
   .hero-lead { order: 4; margin-bottom: 18px; }
   .hero-points { order: 5; }
   .hero-media { aspect-ratio: auto; max-height: none; display: flex; flex-direction: column; background: transparent; }
-  .hero-media picture { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 520px; overflow: hidden; }
+  .hero-media picture { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 46vh; overflow: hidden; }
   .hero-media img { position: absolute; inset: 0; object-position: 50% 20%; }
   .hero-media::after { display: none; }
   .hero-credit { position: static; left: auto; right: auto; bottom: auto; padding: 10px 0 0; color: var(--muted-dark); font-size: 11.5px; }
@@ -431,6 +434,7 @@ input:focus, select:focus { outline: none; border-color: var(--ink); box-shadow:
   .form-trust { grid-template-columns: 1fr; gap: 12px; }
   .spec-list li { grid-template-columns: 1fr; gap: 2px; align-items: start; }
   .cta-group .btn { width: 100%; }
+  .page-hero .btn { width: 100%; }
   .form-head { flex-wrap: wrap; gap: 6px; }
   .faq-list summary { padding: 17px 0; font-size: 20px; }
   .sticky-cta { display: flex; }
