@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parandi Pattern PDF — Parandi Studio</title>
+  <meta name="description" content="The beginner crochet parandi pattern: three stitches, photo steps, finish and attach guide, plus video access.">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="demo-bar">Validation prototype · no real orders or payments yet</div>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Parandi Studio<span>Beginner crochet · Braid tassel</span></a>
+      <nav class="nav-links" aria-label="Site navigation">
+        <a href="index.html">Kit</a>
+        <a href="pattern.html" aria-current="page">Pattern PDF</a>
+        <a href="about.html">About</a>
+        <a href="policies.html">Policies</a>
+        <a class="btn btn-primary btn-small" href="index.html#preorder">Pre-order $29</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <span class="eyebrow">Digital pattern · US$6</span>
+        <h1>The beginner pattern, on its own.</h1>
+        <p class="lead">If you already have yarn and a 4 mm hook, the printable pattern gives you the steps, the stitch photos and the attach-and-wear guide. The kit version includes the PDF free.</p>
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="card"><h3>What you get</h3><p>PDF pattern (A5 and A4 print), stitch glossary, 3 braid cords, 6 tassel strands, bead and hair-tie finishing, troubleshooting, care and safety notes.</p></div>
+          <div class="card"><h3>Skill level</h3><p>Beginner. Chain, slip stitch and single crochet only. 2–3 hours for your first one.</p></div>
+          <div class="card"><h3>Price</h3><p>US$6 standalone. Free with every full kit pre-order. Launching after beginner testing and advisor review.</p></div>
+        </div>
+        <div class="note" style="margin-top:24px;">
+          <strong>Status:</strong> the pattern is in draft and must be beginner-tested before sale. The digital product page is ready for a payment link; no payment is collected on this prototype.
+        </div>
+        <h2 style="margin-top:36px;">Frequently asked</h2>
+        <details><summary>Do I need the kit to use the pattern?</summary><p>No. You need about 3 × 50 g cotton yarn, a 4.0 mm hook, a yarn needle, beads and a hair tie. The kit simply packs those for you.</p></details>
+        <details><summary>Is this a traditional parandi pattern?</summary><p>It is a contemporary beginner crochet interpretation of the traditional Punjabi parandi braid tassel. We credit the Punjabi origin and are seeking South Asian craft advisors to review the wording, colours and presentation.</p></details>
+        <details><summary>When can I download it?</summary><p>After the pattern passes beginner testing. Pre-order customers get it free at launch; standalone buyers will get an instant download link.</p></details>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;">
+          <a class="btn btn-outline" href="index.html#preorder">Pre-order the kit (includes PDF)</a>
+          <button class="btn btn-primary" id="pattern-buy" type="button">Buy pattern PDF — $6</button>
+        </div>
+        <p class="meta" id="pattern-note" style="margin-top:10px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><a href="index.html">Kit</a><a href="pattern.html">Pattern PDF</a><a href="about.html">About</a><a href="policies.html">Policies</a></p>
+      <p>Pre-order validation prototype, 30 Dec 2026. No real payments or shipping on this site.</p>
+    </div>
+  </footer>
+  <script src="assets/config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.PARANDI_CONFIG || {};
+      var btn = document.getElementById('pattern-buy');
+      var note = document.getElementById('pattern-note');
+      btn.addEventListener('click', function () {
+        if (cfg.patternPaymentUrl) {
+          window.location.href = cfg.patternPaymentUrl;
+        } else {
+          note.textContent = 'Prototype: no payment taken. Once the pattern passes beginner testing, a US$6 checkout link will be added here.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
