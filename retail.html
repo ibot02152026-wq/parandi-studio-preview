@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parandi Studio — Kit 01: Make Yours.</title>
+  <meta name="description" content="Kit 01: a beginner crochet parandi kit. Three stitches, 2–3 hours, everything in the box. Pre-order the first 50 at US$29.">
+  <style>
+    :root {
+      --bone: #F4F2EC;
+      --paper: #FBFAF6;
+      --ink: #0D0D0C;
+      --muted: #66665F;
+      --line: #D9D5CB;
+      --ember: #C93D12;
+      --ember-dark: #A22F0C;
+      --teal: #1F463F;
+      --sans: "Helvetica Neue", "Arial Narrow", Arial, system-ui, -apple-system, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bone); color: var(--ink);
+      font-family: var(--sans); font-size: 16px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+    }
+    h1, h2, h3 { margin: 0; font-weight: 900; letter-spacing: -0.04em; line-height: 0.92; text-transform: uppercase; }
+    h1 { font-size: clamp(56px, 10.5vw, 148px); }
+    h2 { font-size: clamp(38px, 6.2vw, 88px); }
+    h3 { font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -0.02em; line-height: 1; }
+    p { margin: 0 0 14px; }
+    a { color: inherit; }
+    .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: #fff; color: var(--ink); padding: 10px 16px; z-index: 100; }
+    .skip-link:focus { left: 0; }
+    .demo-bar { background: var(--ink); color: var(--bone); text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 12px; }
+    header.site { position: sticky; top: 0; z-index: 40; background: var(--ink); color: var(--bone); border-bottom: 1px solid rgba(255,255,255,0.16); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; flex-wrap: wrap; }
+    .brand { font-weight: 900; letter-spacing: -0.02em; font-size: 20px; line-height: 1; color: var(--bone); text-decoration: none; text-transform: uppercase; }
+    .brand span { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.16em; color: #A9A79F; margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .nav-links a { color: var(--bone); text-decoration: none; padding: 10px 11px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 4px; transition: background .15s var(--ease); }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 50px; padding: 12px 24px; border-radius: 999px; border: 2px solid transparent;
+      font: inherit; font-weight: 900; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .12s var(--ease);
+    }
+    .btn-primary { background: var(--ember); color: #fff; }
+    .btn-primary:hover { background: var(--ember-dark); }
+    .btn-light { background: var(--bone); color: var(--ink); }
+    .btn-light:hover { background: #fff; }
+    .btn-outline-light { color: var(--bone); border-color: var(--bone); background: transparent; }
+    .btn-outline-light:hover { background: var(--bone); color: var(--ink); }
+    .btn-small { min-height: 44px; padding: 8px 16px; font-size: 11px; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: .6; cursor: progress; }
+    :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+    .skip-link:focus-visible { outline-offset: -3px; }
+
+    .ticker { background: var(--ember); color: #fff; overflow: hidden; white-space: nowrap; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .ticker-track { display: inline-flex; gap: 0; padding: 10px 0; font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; animation: ticker 32s linear infinite; }
+    .ticker span { padding: 0 22px; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .hero { padding: 32px 0 0; overflow: hidden; }
+    .hero-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 22px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: end; }
+    .hero h1 { margin-bottom: 18px; }
+    .hero h1 em { font-style: normal; color: var(--ember); }
+    .hero-lead { font-size: clamp(18px, 2vw, 24px); font-weight: 500; line-height: 1.25; max-width: 24em; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 18px; }
+    .hero-link { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; padding: 12px 2px; min-height: 44px; display: inline-flex; align-items: center; }
+    .hero-meta { font-size: 12px; color: var(--muted); max-width: 40em; }
+    .hero-media { background: var(--ink); border-radius: 22px; padding: 18px; color: var(--bone); position: relative; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .media-tag { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #B9B6AC; }
+    .media-tag strong { color: #fff; }
+    .hero-media svg { width: 100%; height: auto; display: block; border-radius: 14px; background: var(--bone); }
+    .media-price { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 12px; }
+    .media-price strong { font-size: clamp(42px, 5vw, 64px); font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; }
+    .media-price span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9B6AC; text-align: right; max-width: 12em; line-height: 1.35; }
+    .hero-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); margin-top: 28px; }
+    .hero-strip div { padding: 16px 16px 18px 0; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; border-right: 1px solid var(--line); }
+    .hero-strip div:last-child { border-right: 0; }
+    .hero-strip span { display: block; color: var(--muted); font-weight: 600; letter-spacing: 0.08em; margin-top: 4px; }
+
+    section { padding: 64px 0; }
+    .dark { background: var(--ink); color: var(--bone); }
+    .dark .eyebrow { color: #FF7A4D; }
+    .eyebrow { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember); margin-bottom: 14px; }
+
+    .drop-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: end; }
+    .drop-copy p { color: #C9C6BC; max-width: 34em; }
+    .drop-copy p strong { color: var(--bone); }
+    .drop-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+    .drop-price { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; }
+    .drop-price strong { display: block; font-size: clamp(64px, 9vw, 130px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.85; }
+    .drop-price span { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A9A79F; margin-top: 10px; }
+
+    .inside-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 28px; border-top: 2px solid var(--ink); border-left: 1px solid var(--line); }
+    .inside-item { padding: 20px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .inside-item .num { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; color: var(--muted); }
+    .inside-item strong { font-size: 16px; font-weight: 900; line-height: 1.1; letter-spacing: -0.015em; }
+    .inside-item span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 4px; font-weight: 500; }
+
+    .story-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .story-grid p { color: #C9C6BC; font-size: 17px; max-width: 36em; }
+    .story-grid p strong { color: var(--bone); }
+    .story-note { border-left: 2px solid var(--ember); padding-left: 18px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A9A79F; line-height: 1.5; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 34px; }
+    .step { border-top: 2px solid var(--ink); padding-top: 16px; }
+    .step .big { font-size: clamp(48px, 6vw, 84px); font-weight: 900; line-height: 0.85; letter-spacing: -0.05em; color: var(--ember); margin-bottom: 14px; }
+    .step h3 { margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 14px; max-width: 22em; }
+
+    .rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,0.17); margin-top: 30px; }
+    .rule { background: var(--ink); padding: 20px 18px; }
+    .rule strong { display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .rule span { display: block; font-size: 13px; color: #B9B6AC; line-height: 1.45; }
+
+    details { border-bottom: 1px solid var(--ink); padding: 16px 0; }
+    summary { cursor: pointer; font-weight: 900; font-size: 18px; letter-spacing: -0.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 22px; font-weight: 500; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 44em; }
+
+    .form-section { background: var(--ink); color: var(--bone); }
+    .form-section .eyebrow { color: #FF7A4D; }
+    .form-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .form-side p { color: #B9B6AC; font-size: 15px; max-width: 26em; }
+    .form-side .price { font-size: clamp(54px, 7vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.85; margin: 18px 0 10px; }
+    .form-side .price small { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; display: block; color: #A9A79F; margin-top: 10px; }
+    .form-card { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 24px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 800; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; }
+    input[type="text"], input[type="email"], select {
+      width: 100%; padding: 12px 13px; border: 2px solid var(--line); border-radius: 8px;
+      font: inherit; font-size: 16px; background: #fff; min-height: 48px; color: var(--ink);
+    }
+    input::placeholder { color: #7B7B73; }
+    input:focus, select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(201, 61, 18, 0.16); }
+    .form-note { margin-top: 12px; background: #FBE7DD; color: #6A240E; border-radius: 8px; padding: 11px 13px; font-size: 13px; display: none; }
+    .form-note.show { display: block; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      max-width: min(92vw, 460px); background: var(--bone); color: var(--ink);
+      border-radius: 10px; padding: 13px 16px; font-size: 13px; line-height: 1.45; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.26); opacity: 0; pointer-events: none;
+      transition: opacity .2s var(--ease), transform .25s var(--ease); z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 721px) { .toast { left: auto; right: 24px; bottom: 24px; transform: translateY(16px); max-width: 380px; } .toast.show { transform: translateY(0); } }
+
+    footer { background: var(--ink); color: #A9A79F; padding: 30px 0 48px; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.14); }
+    footer a { color: #C9C6BC; margin-right: 16px; text-decoration: none; padding: 10px 0; display: inline-block; min-height: 44px; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+
+    .sticky-cta { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--ink); color: var(--bone); border-top: 1px solid rgba(255,255,255,0.2); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; gap: 12px; }
+    .sticky-cta .price { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+    .sticky-cta .price small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: #A9A79F; text-transform: uppercase; margin-top: 3px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .drop-grid, .story-grid, .form-grid { grid-template-columns: 1fr; }
+      .inside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: 1fr; gap: 20px; }
+      .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { gap: 22px; }
+      .hero-media { order: 2; }
+    }
+    @media (max-width: 720px) {
+      body { padding-bottom: 76px; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding-top: 22px; }
+      .hero-top { font-size: 10px; }
+      .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-strip div:nth-child(2) { border-right: 0; }
+      .hero-strip div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .hero-actions .btn { width: 100%; }
+      .hero-link { width: 100%; justify-content: center; }
+      section { padding: 44px 0; }
+      .inside-grid { grid-template-columns: 1fr 1fr; }
+      .inside-item { min-height: 150px; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .sticky-cta { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .ticker-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-bar">Validation prototype · no real orders or payments · pre-order form is a demo</div>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top">Parandi Studio<span>Kit 01 · Beginner crochet</span></a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="#drop">The drop</a>
+        <a href="#inside">Inside</a>
+        <a href="#story">Story</a>
+        <a href="#how">How</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-small" href="#preorder">Pre-order · $29</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>BEGINNER CROCHET KIT</span><span>3 STITCHES</span><span>2–3 HOURS</span><span>EVERYTHING IN THE BOX</span><span>PUNJABI ORIGIN CREDITED</span><span>TRACKED FROM HONG KONG</span><span>KIT 01 · US$29</span><span>BEGINNER CROCHET KIT</span><span>3 STITCHES</span><span>2–3 HOURS</span><span>EVERYTHING IN THE BOX</span><span>PUNJABI ORIGIN CREDITED</span><span>TRACKED FROM HONG KONG</span><span>KIT 01 · US$29</span>
+      </div>
+    </div>
+
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-top">
+          <span>Parandi Studio · Kit 01</span>
+          <span>Beginner crochet / One evening / Wearable</span>
+          <span>Pre-order window · First 50</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <h1>Make<br>yours<em>.</em></h1>
+            <p class="hero-lead">A beginner crochet kit for the Punjabi braid tassel. Three stitches. One evening. Something you can actually wear.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#preorder">Pre-order Kit 01 · $29</a>
+              <a class="hero-link" href="#story">What is a parandi?</a>
+            </div>
+            <p class="hero-meta">Launch price US$29, regular US$34. Full refund if we do not reach 30 pre-orders. Dispatch 3–4 weeks after the window. Tracked from Hong Kong.</p>
+          </div>
+          <aside class="hero-media" aria-label="Kit 01 illustration">
+            <div class="media-tag">
+              <span><strong>Kit 01</strong> / Parandi</span>
+              <span>Illustration · real photos before dispatch</span>
+            </div>
+            <svg viewBox="0 0 420 380" role="img" aria-label="Illustration of a crocheted parandi braid tassel with beads">
+              <rect x="0" y="0" width="420" height="380" rx="24" fill="#F4F2EC"/>
+              <circle cx="322" cy="78" r="42" fill="#FBE7DD"/>
+              <circle cx="92" cy="312" r="30" fill="#E8F0ED"/>
+              <path d="M205 22 C 176 88, 236 138, 196 204 C 170 246, 150 284, 140 342" fill="none" stroke="#0D0D0C" stroke-width="16" stroke-linecap="round"/>
+              <path d="M212 22 C 186 88, 246 138, 206 204 C 180 246, 162 284, 154 342" fill="none" stroke="#6F8F86" stroke-width="12" stroke-linecap="round"/>
+              <path d="M218 24 C 198 90, 254 138, 214 206 C 190 248, 174 286, 168 342" fill="none" stroke="#C93D12" stroke-width="11" stroke-linecap="round"/>
+              <path d="M226 26 C 212 90, 264 140, 224 208 C 202 250, 188 286, 184 342" fill="none" stroke="#D8A13C" stroke-width="9" stroke-linecap="round"/>
+              <g fill="#C93D12"><circle cx="142" cy="346" r="9"/><circle cx="160" cy="352" r="8"/><circle cx="178" cy="346" r="8"/><circle cx="196" cy="352" r="9"/></g>
+              <g fill="#D8A13C"><circle cx="150" cy="360" r="5"/><circle cx="170" cy="364" r="5"/><circle cx="188" cy="360" r="5"/></g>
+              <g transform="translate(248 248) rotate(-12)">
+                <rect x="0" y="0" width="76" height="14" rx="7" fill="#8B3A1F"/>
+                <rect x="8" y="16" width="60" height="14" rx="7" fill="#C93D12"/>
+                <rect x="16" y="32" width="44" height="14" rx="7" fill="#D8A13C"/>
+              </g>
+              <path d="M298 142 q 22 22 44 0" fill="none" stroke="#0D0D0C" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <div class="media-price">
+              <strong>$29</strong>
+              <span>Pre-order · regular $34<br>First 50 kits</span>
+            </div>
+          </aside>
+        </div>
+        <div class="hero-strip" aria-label="Kit facts">
+          <div>2–3 hours<span>One evening project</span></div>
+          <div>3 stitches<span>Chain, slip stitch, single crochet</span></div>
+          <div>Everything in<span>Yarn, hook, beads, pattern, video</span></div>
+          <div>Refund promise<span>Full refund if fewer than 30 pre-orders</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drop" class="dark">
+      <div class="wrap drop-grid">
+        <div class="drop-copy">
+          <span class="eyebrow">The drop</span>
+          <h2>First 50 kits. $29.</h2>
+          <p>Regular price $34. We are opening a small pre-order batch to validate demand before ordering materials. <strong>If we do not reach 30 pre-orders, every pre-order is refunded in full.</strong></p>
+          <p>Dispatch 3–4 weeks after the window closes. Tracked from Hong Kong to the US, UK, Canada and Australia. Shipping estimated US$12–17 at 250–450 g, confirmed before launch.</p>
+          <div class="drop-actions">
+            <a class="btn btn-primary" href="#preorder">Pre-order Kit 01 · $29</a>
+            <a class="btn btn-outline-light" href="#inside">See what's inside</a>
+          </div>
+        </div>
+        <div class="drop-price" aria-label="Price">
+          <strong>$29</strong>
+          <span>Launch price · regular $34 · first 50 kits</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside">
+      <div class="wrap">
+        <span class="eyebrow">Inside Kit 01</span>
+        <h2>Everything you need.</h2>
+        <div class="inside-grid">
+          <div class="inside-item"><span class="num">01</span><div><strong>3 cotton yarns</strong><span>Terracotta, mustard, deep teal. 50 g each.</span></div></div>
+          <div class="inside-item"><span class="num">02</span><div><strong>4.0 mm hook</strong><span>Easy-grip handle, beginner-friendly.</span></div></div>
+          <div class="inside-item"><span class="num">03</span><div><strong>Needle + marker</strong><span>For finishing and counting chains.</span></div></div>
+          <div class="inside-item"><span class="num">04</span><div><strong>Beads + charms</strong><span>5–7 pieces in mixed colours.</span></div></div>
+          <div class="inside-item"><span class="num">05</span><div><strong>Hair tie / braid clip</strong><span>Attach the finished parandi.</span></div></div>
+          <div class="inside-item"><span class="num">06</span><div><strong>Printed pattern</strong><span>A5 booklet with photo steps.</span></div></div>
+          <div class="inside-item"><span class="num">07</span><div><strong>3-minute start video</strong><span>QR link, no account needed.</span></div></div>
+          <div class="inside-item"><span class="num">08</span><div><strong>Giftable box</strong><span>With a note on Punjabi origin.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="dark">
+      <div class="wrap story-grid">
+        <div>
+          <span class="eyebrow">What is a parandi?</span>
+          <h2>A braid tassel with roots.</h2>
+        </div>
+        <div>
+          <p>A <strong>parandi</strong> is a decorative tassel woven into the end of a braid, worn in Punjab and across South Asia. Traditional versions use ribbon, fabric, beads and mirror-work. It turns a simple braid into something celebratory.</p>
+          <p>This kit is a contemporary crochet interpretation. We credit the Punjabi origin on the page, box and pattern, and we are seeking paid South Asian craft advisors to review the wording, colours and presentation before launch. It is a craft project, not a religious or ceremonial item, and not a costume.</p>
+          <p class="story-note">Advisor credit will be added only after written agreement. No partner claims before that.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps.</h2>
+        <div class="steps">
+          <div class="step"><div class="big">01</div><h3>Practise the first 20 cm</h3><p>Follow the printed steps for chain and single crochet. The first few rows are the only tricky part.</p></div>
+          <div class="step"><div class="big">02</div><h3>Crochet the tassel</h3><p>Build the braid-tie strand and the tassel lengths. Add beads at the ends.</p></div>
+          <div class="step"><div class="big">03</div><h3>Clip in and wear</h3><p>Attach it to a braid with the included hair tie or clip. Share a photo with #parandikit.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="dark">
+      <div class="wrap">
+        <span class="eyebrow">Pre-order promises</span>
+        <h2>No surprises.</h2>
+        <div class="rules-grid">
+          <div class="rule"><strong>Refund promise</strong><span>Fewer than 30 pre-orders means a full refund, no questions.</span></div>
+          <div class="rule"><strong>Tracked from Hong Kong</strong><span>US, UK, Canada and Australia. Exact rate confirmed before launch.</span></div>
+          <div class="rule"><strong>Real kit photos before dispatch</strong><span>No AI-generated product photos. What you see is what ships.</span></div>
+          <div class="rule"><strong>Cultural credit</strong><span>Punjabi origin credited on page, box and pattern. Advisor review before launch.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <span class="eyebrow">FAQ</span>
+        <h2>Before you pre-order.</h2>
+        <div style="margin-top:26px;max-width:900px;">
+          <details><summary>I have never crocheted. Is this really beginner-friendly?</summary><p>Yes, if you can watch a short video and follow photos. The pattern uses three stitches only. Expect your first 20 cm to look uneven; the tassel hides a lot. If you get stuck, email us a photo and we will help.</p></details>
+          <details><summary>Is this the same parandi I see in Punjabi culture?</summary><p>It is a crochet interpretation of a traditional Punjabi braid tassel. We credit the Punjabi origin and are working to involve South Asian craft advisors. If you have feedback on how we represent it, email us.</p></details>
+          <details><summary>When does it ship?</summary><p>We close the pre-order window when the first 50 kits are claimed or after 14 days, then dispatch 3–4 weeks later. If there is a delay, we will email you a new date.</p></details>
+          <details><summary>Is there a digital-only option?</summary><p>Yes: the printable pattern PDF alone is $6. All pre-order customers receive it free.</p></details>
+          <details><summary>What is the refund policy?</summary><p>If we do not reach 30 pre-orders, all pre-orders are refunded in full. Cancel any time before dispatch for a full refund.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="preorder" class="form-section">
+      <div class="wrap form-grid">
+        <div class="form-side">
+          <span class="eyebrow">Pre-order</span>
+          <h2>Lock in Kit 01.</h2>
+          <div class="price">$29<small>Launch price · regular $34</small></div>
+          <p>Demo form: nothing is sent or stored. In the live version this connects to a secure Stripe checkout with refund terms.</p>
+          <p>First 50 kits. Full refund if fewer than 30 pre-orders. Dispatch 3–4 weeks after the window closes.</p>
+        </div>
+        <form class="form-card" id="preorder-form" novalidate>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="field"><label for="country">Ship to</label><select id="country" name="country"><option value="">Choose a country</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Other (we will check shipping)</option></select></div>
+          <div class="field"><label for="colour">Preferred colour mix</label><select id="colour" name="colour"><option value="">No preference</option><option>Autumn (terracotta, mustard, cream)</option><option>Jewel (teal, plum, gold)</option><option>Soft pastel</option></select></div>
+          <button class="btn btn-primary" id="preorder-submit" type="submit" style="width:100%;">Pre-order Kit 01 · $29</button>
+          <div class="form-note" id="form-note" role="status" aria-live="polite"></div>
+          <p style="font-size:11px;color:var(--muted);margin:12px 0 0;">We only collect your contact details and colour preference for this pre-order.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><a href="index.html">Editorial version</a><a href="pattern.html">Pattern PDF</a><a href="about.html">About</a><a href="policies.html">Policies</a></p>
+      <p><strong style="color:#fff;">Parandi Studio</strong> · Kit 01 pre-order validation prototype, 30 Dec 2026. No real payments or shipping on this page.</p>
+      <p>Parandi is a traditional Punjabi hair adornment. This kit is a contemporary crochet project and is not affiliated with any existing brand. Prices and dates are proposals for validation.</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" aria-label="Pre-order bar">
+    <div class="price">$29 <small>Kit 01 · regular $34</small></div>
+    <a class="btn btn-primary btn-small" href="#preorder">Pre-order</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/config.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('preorder-form');
+      var note = document.getElementById('form-note');
+      var toast = document.getElementById('toast');
+      var submit = document.getElementById('preorder-submit');
+      var cfg = window.PARANDI_CONFIG || {};
+      var toastTimer = null;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.className = 'toast show';
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.className = 'toast'; }, 5000);
+      }
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (cfg.kitPaymentUrl) {
+          submit.disabled = true;
+          submit.textContent = 'Opening secure checkout…';
+          window.location.href = cfg.kitPaymentUrl;
+          return;
+        }
+        var msg = 'Demo only: your details were not sent or stored. Once the Stripe link is live, this opens secure checkout for a US$29 pre-order.';
+        note.className = 'form-note show';
+        note.textContent = msg;
+        showToast(msg);
+      });
+    })();
+  </script>
+</body>
+</html>
