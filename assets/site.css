@@ -303,7 +303,7 @@ input:focus, select:focus { outline: none; border-color: var(--ink); box-shadow:
 .breadcrumbs a:hover { color: var(--marigold); }
 .breadcrumbs span[aria-current] { color: var(--bone); }
 .page-hero h1 { max-width: 12em; margin-bottom: 16px; }
-.page-hero .lead { color: #C9C2B4; margin-bottom: 0; max-width: 36em; }
+.page-hero .lead { color: #C9C2B4; margin-bottom: 0; max-width: 36em; text-wrap: balance; }
 .page-section { padding: clamp(48px, 7vw, 96px) 0; border-bottom: 1px solid var(--line); }
 .page-section:last-of-type { border-bottom: 0; }
 .page-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
